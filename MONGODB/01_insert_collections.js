@@ -1,16 +1,11 @@
 // ============================================================
 // STRIPE BUSINESS CASE — MongoDB Atlas
-// Colle chaque bloc dans l'onglet "Collections" > "+ Insert Document"
-// ou dans MongoDB Compass > shell
 // ============================================================
 
-// ─── ÉTAPE 1 : Créer la database ────────────────────────────
-// Dans Atlas : clique "Browse Collections" > "+ Create Database"
-// Database name : stripe_db
-// Collection name : user_profiles
+
 
 // ─── COLLECTION : user_profiles ─────────────────────────────
-// Insère ces documents UN PAR UN dans user_profiles
+
 
 db.user_profiles.insertMany([
   {
