@@ -7,7 +7,7 @@ Simule le pipeline de données Stripe :
 Ce script démontre la logique du pipeline sans infrastructure réelle.
 En production : Debezium + Kafka + Consumer répartis sur des services distincts.
 
-Auteur : Data Engineering Team — Jedha Bootcamp 2026
+
 """
 
 import json
@@ -247,7 +247,8 @@ if __name__ == "__main__":
     ╔══════════════════════════════════════════════════════════╗
     ║     STRIPE — Data Engineering Pipeline Simulation       ║
     ║     OLTP → Kafka (CDC) → ML Scoring → MongoDB           ║
-    ║     Jedha Bootcamp 2026                                  ║
+    ║                                 ║
     ╚══════════════════════════════════════════════════════════╝
     """)
     run_pipeline(n_transactions=20)
+
