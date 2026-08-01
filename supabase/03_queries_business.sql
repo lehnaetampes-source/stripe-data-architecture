@@ -1,10 +1,8 @@
 -- ============================================================
 -- STRIPE BUSINESS CASE — Requêtes métier à faire tourner
--- Fais un screenshot de chaque résultat !
 -- ============================================================
 
 -- ─── REQUÊTE 1 : Revenus par pays ───────────────────────────
--- Screenshot cette requête + résultat
 
 SELECT
   c.country_name,
@@ -21,7 +19,7 @@ ORDER BY revenus_usd DESC;
 
 
 -- ─── REQUÊTE 2 : Top marchands par volume ───────────────────
--- Screenshot cette requête + résultat
+
 
 SELECT
   m.business_name,
@@ -37,7 +35,7 @@ ORDER BY volume_total_usd DESC;
 
 
 -- ─── REQUÊTE 3 : Transactions suspectes (fraude) ────────────
--- Screenshot cette requête + résultat
+
 
 SELECT
   t.transaction_id,
@@ -57,7 +55,22 @@ WHERE t.is_flagged = true
 ORDER BY t.fraud_score DESC;
 
 
--- ─── REQUÊTE 4 : Segmentation clients par risque ────────────
+-- ─── R- ─── REQUÊTE 4 : Segmentation clients par risque ────────────
+
+
+SELECT
+  CASE
+    WHEN cu.risk_score < 0.10 THEN '🟢 Faible risque'
+    WHEN cu.risk_score < 0.40 THEN '🟡 Risque modéré'
+    WHEN cu.risk_score < 0.70 THEN '🟠 Risque élevé'
+    ELSE                           '🔴 Très haut risque'
+  END AS segment_risque,
+  COUNT(*)                      AS nb_clients,
+  ROUND(AVG(cu.risk_score), 3)  AS score_moyen,
+  cu.kyc_status
+FROM customers cu
+GROUP BY segment_risque, cu.kyc_status
+ORDER BY score_moyen DESC; ────────────
 -- Screenshot cette requête + résultat
 
 SELECT
@@ -76,7 +89,7 @@ ORDER BY score_moyen DESC;
 
 
 -- ─── REQUÊTE 5 : Taux de fraude par méthode de paiement ─────
--- Screenshot cette requête + résultat
+
 
 SELECT
   pm.method_type,
