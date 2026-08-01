@@ -1,12 +1,10 @@
 // ============================================================
-// STRIPE BUSINESS CASE — Requêtes MongoDB à screenshotter
-// Dans Atlas : onglet Collections > ton nom de collection > Filter
-// OU dans Compass > ouvre la collection > Aggregations
+// STRIPE BUSINESS CASE — Requêtes MongoDB 
 // ============================================================
 
 
 // ─── REQUÊTE 1 : Clients à haut risque de fraude ─────────────
-// Colle ça dans l'onglet "Aggregations" de la collection fraud_events
+
 
 db.fraud_events.aggregate([
   {
@@ -35,7 +33,7 @@ db.fraud_events.aggregate([
 
 
 // ─── REQUÊTE 2 : Clients haute valeur à risque de churn ──────
-// Colle ça dans l'onglet "Aggregations" de user_profiles
+
 
 db.user_profiles.aggregate([
   {
@@ -60,7 +58,7 @@ db.user_profiles.aggregate([
 
 
 // ─── REQUÊTE 3 : Stats fraude par pays ───────────────────────
-// Colle ça dans l'onglet "Aggregations" de fraud_events
+
 
 db.fraud_events.aggregate([
   {
@@ -82,15 +80,4 @@ db.fraud_events.aggregate([
 ])
 
 
-// ─── REQUÊTE 4 : Filter simple (pour screenshot rapide) ──────
-// Dans Atlas, onglet "Filter" de fraud_events, colle :
-// { "ml_prediction.fraud_probability": { "$gt": 0.9 } }
 
-// Résultat attendu : 2 documents (Diana et Frank)
-
-
-// ─── REQUÊTE 5 : Recherche dans user_profiles ────────────────
-// Dans Atlas, onglet "Filter" de user_profiles, colle :
-// { "segments": "europe" }
-
-// Résultat attendu : Alice et Eve
